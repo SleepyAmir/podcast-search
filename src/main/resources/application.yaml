@@ -1,3 +1,20 @@
 spring:
   application:
     name: podcast-search
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY:your-key-here}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+      chat:
+        options:
+          model: gemini-2.5-flash
+      embedding:
+        options:
+          model: text-embedding-004
+app:
+  stt:
+    mode: mock
+    whisper-script: scripts/transcribe.py
+    whisper-python: python3
+  index:
+    path: podcast-vector-store.json
