@@ -12,7 +12,7 @@ spring:
       embedding:
         embeddings-path: /embeddings
         options:
-          model: text-embedding-004
+          model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
 app:
   stt:
     mode: mock
@@ -20,3 +20,8 @@ app:
     whisper-python: python3
   index:
     path: podcast-vector-store.json
+logging:
+  level:
+    com.ir.podcast: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.web.client: DEBUG

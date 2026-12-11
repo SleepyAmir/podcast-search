@@ -1,5 +1,8 @@
 package com.ir.podcast.stt;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.ir.podcast.model.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -7,6 +10,7 @@ import java.util.*;
 
 @Service
 public class SpeechToTextService {
+ private static final Logger log = LoggerFactory.getLogger(SpeechToTextService.class);
  @Value("${app.stt.mode:mock}") private String mode;
  @Value("${app.stt.whisper-script:scripts/transcribe.py}") private String script;
  @Value("${app.stt.whisper-python:python3}") private String python;
@@ -23,6 +27,7 @@ public class SpeechToTextService {
   return result;
  }
  public List<PodcastEpisode> transcribe(List<PodcastEpisode> episodes) {
+  log.info("Transcription started mode={} episodes={}",mode,episodes.size());
   if(!"whisper".equalsIgnoreCase(mode)) return sampleForMissingTranscripts(episodes);
   List<PodcastEpisode> result=new ArrayList<>();
   for(PodcastEpisode e:episodes){

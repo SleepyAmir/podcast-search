@@ -1,5 +1,8 @@
 package com.ir.podcast.crawler;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.ir.podcast.model.PodcastEpisode;
 import com.ir.podcast.model.TranscriptSegment;
 import org.jsoup.Jsoup;
@@ -11,10 +14,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 public class PodcastCrawlerService {
+ private static final Logger log = LoggerFactory.getLogger(PodcastCrawlerService.class);
  public List<PodcastEpisode> crawl(String url, int maxEpisodes) throws Exception {
+  log.info("Crawling url={} maxEpisodes={}",url,maxEpisodes);
   Document doc = Jsoup.connect(url).parser(Parser.xmlParser()).userAgent("PodcastSearchBot/1.0").timeout(15000).get();
   boolean rss = doc.select("channel item").size() > 0 || doc.select("entry").size() > 0;
-  if (rss) return rssEpisodes(doc, maxEpisodes);
+  if (rss) { List<PodcastEpisode> episodes=rssEpisodes(doc, maxEpisodes); log.info("RSS crawl completed episodes={}",episodes.size()); return episodes; }
   Document html = Jsoup.parse(doc.html(), url);
   LinkedHashMap<String, PodcastEpisode> found = new LinkedHashMap<>();
   for (var a : html.select("a[href], audio[src], audio source[src]")) {
@@ -24,6 +29,7 @@ public class PodcastCrawlerService {
    found.putIfAbsent(link, new PodcastEpisode(UUID.randomUUID().toString(), title, "", link, List.of()));
    if(found.size() >= maxEpisodes) break;
   }
+  log.info("HTML crawl completed episodes={}",found.size());
   return List.copyOf(found.values());
  }
  private List<PodcastEpisode> rssEpisodes(Document doc, int max) {
