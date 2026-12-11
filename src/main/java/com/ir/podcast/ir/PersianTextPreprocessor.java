@@ -1,4 +1,7 @@
 package com.ir.podcast.ir;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.ir.podcast.model.TranscriptSegment;
 import org.jsoup.Jsoup;
 import org.springframework.stereotype.Component;
@@ -7,7 +10,9 @@ import java.util.*;
 
 @Component
 public class PersianTextPreprocessor {
+ private static final Logger log = LoggerFactory.getLogger(PersianTextPreprocessor.class);
  public String normalize(String input){
+  log.debug("Normalizing text chars={}",input==null?0:input.length());
   if(input==null)return "";
   String s=Jsoup.parse(input).text().replace('ي','ی').replace('ى','ی').replace('ك','ک');
   StringBuilder b=new StringBuilder(); for(char c:s.toCharArray()){ if(c>='٠'&&c<='٩') b.append((char)('0'+c-'٠')); else if(c>='۰'&&c<='۹') b.append((char)('0'+c-'۰')); else b.append(c); }
