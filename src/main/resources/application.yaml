@@ -3,12 +3,14 @@ spring:
     name: podcast-search
   ai:
     openai:
-      api-key: ${GEMINI_API_KEY:your-key-here}
-      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+      api-key: ${GEMINI_API_KEY:}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
       chat:
+        completions-path: /chat/completions
         options:
           model: gemini-2.5-flash
       embedding:
+        embeddings-path: /embeddings
         options:
           model: text-embedding-004
 app:
